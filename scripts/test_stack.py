@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / 'skills'
 ROUTER = SKILLS / 'foster-stack'
 ALLOWED_KEYS = {'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools', 'disable-model-invocation'}
+# Agents load every installed skill's description into every session under a shared budget and cut
+# from the end, so descriptions stay short and say what the skill does before when to use it.
+MAX_DESCRIPTION = 450
 AGENT_TOOLS = r'\b(TodoWrite|AskUserQuestion|ExitPlanMode|apply_patch|Task tool|mcp__\w+)\b'
 
 
@@ -40,7 +43,8 @@ class SkillFormatTests(unittest.TestCase):
                 name, description = field(front, 'name'), field(front, 'description')
                 self.assertEqual(name, skill.name)
                 self.assertRegex(name, r'^foster-[a-z0-9]+(-[a-z0-9]+)*$')
-                self.assertTrue(0 < len(description) <= 1024)
+                self.assertTrue(0 < len(description) <= MAX_DESCRIPTION, len(description))
+                self.assertGreater(description.index('Use when'), 40)   # what it does comes first
                 self.assertNotRegex(description, r'[<>]')
                 self.assertNotRegex(description, r'\b(I|we|you|your)\b')
                 self.assertIn('Use when', description)
@@ -64,6 +68,14 @@ class LinkTests(unittest.TestCase):
                 with self.subTest(doc=str(doc.relative_to(ROOT)), target=target):
                     self.assertTrue((doc.parent / target).exists())
 
+    def test_no_skill_links_outside_its_own_folder(self):
+        # A skill copied or uploaded alone must still work, so it names other skills instead of linking to them.
+        for skill in skill_dirs():
+            for doc in sorted(skill.rglob('*.md')):
+                for target in re.findall(r'\]\((?!https?:|#)([^)#\s]+)', doc.read_text(encoding='utf-8')):
+                    with self.subTest(doc=str(doc.relative_to(ROOT)), target=target):
+                        self.assertIn(skill.resolve(), (doc.parent / target).resolve().parents)
+
 
 class RouterTests(unittest.TestCase):
     def setUp(self):
@@ -84,7 +96,7 @@ class RouterTests(unittest.TestCase):
 
     def test_every_state_file_has_one_skill_that_keeps_its_format(self):
         state = (ROUTER / 'references' / 'state.md').read_text(encoding='utf-8')
-        rows = re.findall(r'^\| `([a-z]+\.md)` \|.*\[(foster-[a-z0-9-]+)\]', state, re.M)
+        rows = re.findall(r'^\| `([a-z]+\.md)` \|.*\*\*(foster-[a-z0-9-]+)\*\*', state, re.M)
         self.assertEqual(len(rows), 3)
         for filename, owner in rows:
             with self.subTest(file=filename):
@@ -92,10 +104,14 @@ class RouterTests(unittest.TestCase):
                           if 'Format of `docs/foster/%s`' % filename in (s / 'SKILL.md').read_text(encoding='utf-8')]
                 self.assertEqual(owners, [owner])
 
-    def test_every_spawned_agent_gets_the_worker_rules(self):
-        self.assertTrue((ROUTER / 'worker.md').is_file())
-        self.assertIn('Read <path>/worker.md before anything else.', self.body)
-        self.assertIn('Read <path>/worker.md before anything else.', (ROUTER / 'worker.md').read_text(encoding='utf-8'))
+    def test_the_rules_reach_every_agent_through_the_project(self):
+        # Agents a coordinator starts never load the router, so the rules travel in the project's own
+        # agent instruction file. foster-plan holds the block; it must point at all three state files.
+        plan = (SKILLS / 'foster-plan' / 'SKILL.md').read_text(encoding='utf-8')
+        block = plan.split('## Block for the agent instruction file', 1)[1]
+        for name in ('plan.md', 'decisions.md', 'status.md'):
+            self.assertIn(name, block)
+        self.assertIn('agent instruction file', self.body)
 
 
 if __name__ == '__main__':

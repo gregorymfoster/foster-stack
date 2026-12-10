@@ -1,6 +1,6 @@
 ---
 name: foster-improve-arch
-description: Reviews a codebase's architecture against two books, Clean Architecture (Robert C. Martin) and A Philosophy of Software Design (John Ousterhout), and proposes a short ranked list of concrete improvements (merge, split, move, hide, invert, delete), each with evidence from the code and its git history, a sketch and a safe first step. Keeps a ledger in the project so repeat runs check that earlier decisions and agreed rules still hold. Use when the user asks to improve or review the architecture or design of a codebase, what to refactor, where the code is rotting or getting hard to change, to hold the bar on design, or for a periodic architecture check, even when they name neither book.
+description: Reviews a codebase's architecture against Clean Architecture (Martin) and A Philosophy of Software Design (Ousterhout) and proposes a short ranked list of improvements, simplifications first, each with evidence from the code and its git history. Keeps a ledger between runs. Use when the user asks to review, simplify or improve the architecture or design, whether the code is overengineered, or what to refactor.
 license: MIT
 compatibility: Works in any coding agent that can read the project's files. The bundled scanner needs Python 3.8+ and uses git history when there is one; without Python the same evidence can be gathered by hand.
 ---

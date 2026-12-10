@@ -1,6 +1,6 @@
 ---
 name: foster-decisions
-description: Finds the few decisions a project most needs from the person leading it and asks for them. Collects open questions, blockers, assumptions made on the user's behalf and earlier decisions that evidence now contradicts, ranks them by how much work each unblocks or redirects, then asks each with context, options and a recommendation, and records the answers. Use when the user has a moment to answer questions, asks what is needed from them or what decisions are pending, wants to unblock the project, or wants to revisit earlier decisions.
+description: Finds the few decisions a software project most needs from the person leading it and asks for them, each with context, options and a recommendation, then records the answers. Use when the user has a moment to answer questions, asks what is needed from them or what is blocked on them, or wants to revisit earlier decisions.
 license: MIT
 compatibility: Works in any coding agent that can read and write the project's files and ask the user questions.
 ---
@@ -39,7 +39,7 @@ The record lives at `docs/foster/decisions.md` in the project.
 
 ## Standing rules
 The user's lasting preferences for this project. Only from the user's own words.
-- 2026-01-15: No new dependencies without asking.
+- YYYY-MM-DD: No new dependencies without asking.
 
 ## Open
 Questions waiting for the user. Anyone may add one.
@@ -50,5 +50,5 @@ Newest last. Move rows older than a few months to `decisions-archive.md`.
 
 | Date | Decision | Why | Revisit if |
 | --- | --- | --- | --- |
-| 2026-01-15 | Use SQLite, not Postgres | Prototype bar, single user | More than one writer |
+| YYYY-MM-DD | Use SQLite, not Postgres | Prototype bar, single user | More than one writer |
 ```

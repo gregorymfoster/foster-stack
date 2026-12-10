@@ -45,11 +45,11 @@ ln -s "$(pwd)" ~/.cursor/plugins/local/foster-stack
 
 Then run **Developer: Reload Window**.
 
-**Any other agent**: copy or link each folder under `skills/` into `~/.agents/skills/`. Keep them side by side, because the router reaches the base skills by relative path.
+**Any other agent**: copy or link each folder under `skills/` into `~/.agents/skills/`. Each skill works on its own, and the router needs the others installed to hand off to them.
 
 ## Use
 
-In a project, invoke `foster-stack`, or a base skill directly (for example `/foster-plan` or `/foster-progress`). The first plan creates `docs/foster/`.
+In a project, invoke `foster-stack`, or a base skill directly (for example `/foster-plan` or `/foster-progress`). The first plan creates `docs/foster/` and adds a short block to the project's agent instruction file, so every agent that opens the project works by the same rules.
 
 ## Contributing
 

@@ -1,6 +1,6 @@
 ---
 name: foster-devx
-description: Reviews how a software project's engineering work gets done and finds what slows it down. Times the loop from making a change to knowing it works (setup, build, tests, checks, review, merge), looks at how changes are validated and proven, and proposes the few fixes that would raise velocity most, each with a measured before and an expected after. Use when the user asks about developer experience, why work is slow, whether tests or reviews take too long, how changes are being validated, or how to speed the project up.
+description: Reviews how a software project's engineering work gets done and finds what slows it down. Times the loop from making a change to proving it works (setup, build, tests, review, merge) and proposes the few fixes that would raise velocity most. Use when the user asks about developer experience, slow tests or reviews, how changes are validated, or how to speed the project up.
 license: MIT
 compatibility: Works in any coding agent that can run the project's commands and read its git history. Review and CI timings need access to the project's pull request and CI history.
 ---

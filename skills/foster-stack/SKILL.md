@@ -1,22 +1,22 @@
 ---
 name: foster-stack
-description: Routes work on a large software engineering project to the right base skill and keeps the project's shared state current. Reads the project's docs/foster/ folder (plan, decisions, status), restates the goal, and hands off to planning, architecture review, check-in, developer experience review, decisions, making progress, fuzz testing or stress-testing a plan. Use when the user invokes foster-stack, asks what to do next on a project or which of these skills fits, or when a coordinator starts an agent on a project that has a docs/foster/ folder.
+description: Routes work on a software project run with Foster Stack to the right skill: planning, architecture review, check-in, developer experience, decisions, progress, fuzz testing or grilling. Use when the user invokes foster-stack, asks which of these skills fits or what to do next on the project, or when starting work on a project that has a docs/foster/ folder.
 license: MIT
 compatibility: Works in any coding agent that can read and write the project's files and run its commands. Subagents and threads are optional.
 ---
 
 # Foster Stack
 
-The entry point for a software project worked on by one agent or many. It does three things: picks the base skill that fits the request, holds the rules that apply to all of them, and makes sure every agent started on the project gets those rules.
+The entry point for a software project worked on by one agent or many. It does two things: picks the base skill that fits the request, and holds the rules that apply to all of them.
 
-Base skills are sibling folders, at `../<name>/SKILL.md` from this file. Each also works on its own.
+Each base skill is a skill of its own and also works without this one. Where the agent has no way to load a skill by name, they are sibling folders of this one.
 
 ## On start
 
 1. Read the project's state folder, `docs/foster/` at the repository root: `plan.md`, `decisions.md` and `status.md` ([references/state.md](references/state.md) says what each holds). If there is no plan, start with **foster-plan**.
 2. Restate the user's goal in one sentence.
 3. Pick the base skill from the table and follow it. If two fit, do the one that settles more first: a plan before progress, a decision before a review.
-4. Starting any agent, subagent or thread: the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this folder. Then the goal, the task, and the bar it must meet. [worker.md](worker.md) carries the rules to agents that never loaded this skill.
+4. Starting another agent, subagent or thread: give it the goal, the task and the bar it must meet. The standing rules reach it through the project's agent instruction file, where **foster-plan** puts a short block on the first plan. If that block is missing, add it.
 
 ## Base skills
 

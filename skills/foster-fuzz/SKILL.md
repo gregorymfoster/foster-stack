@@ -1,6 +1,6 @@
 ---
 name: foster-fuzz
-description: Fuzz-tests the app, project or site at hand by driving its real UI like a crowd of realistic users. Maps every screen, flow and state, seeds a throwaway sandbox with believable and nasty data, then clicks, types, interrupts and resizes its way through looking for bugs, broken states and UI/UX problems. Produces a ranked findings report with screenshots and repro steps, and turns confirmed bugs into failing tests. Use when the user says "fuzz", "fuzz test", "bash on it", "try to break it", "test-drive", "QA pass" or "find bugs in" an app, or when a milestone with a user interface is about to be called done.
+description: Fuzz-tests an app or site by driving its real interface like a crowd of realistic users, through every flow and state it can reach, and reports the bugs and UI/UX problems with screenshots and repro steps. Use when the user says fuzz, bash on it, try to break it, test-drive, QA pass or find bugs in an app, or before a milestone with a user interface is called done.
 license: MIT
 compatibility: Needs a way to drive the app's interface, such as Playwright, a built-in browser or computer use, and a way to run the app against throwaway data.
 ---

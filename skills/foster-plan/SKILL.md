@@ -1,6 +1,6 @@
 ---
 name: foster-plan
-description: Plans a software project, or checks an existing plan against what is really being built. Reads any plans, the code and recent history, questions the user to fill the gaps, and writes one short plan with the goal, what success looks like, the quality bar, what is out of scope and the next milestones. When a plan already exists, compares the work done and under way with it and reports drift, overengineering and better directions. Use when starting a project, when the user asks to plan, replan or review the plan, when the work seems to have drifted or grown, or when the goal, scope or quality bar is unclear.
+description: Sets or re-checks a software project's plan: the goal, what success looks like, the quality bar, the scope and the milestones. Questions the user, then compares the work under way with the plan for drift and overengineering. Use when starting a project, when the user asks to plan, replan or review the project plan, or when the goal, scope or quality bar is unclear.
 license: MIT
 compatibility: Works in any coding agent that can read the project's files and git history and ask the user questions.
 ---
@@ -41,7 +41,7 @@ The plan lives at `docs/foster/plan.md` in the project. Change no code in this s
 
 5. **Find the path.** Propose the simplest route from here to success. Milestones each end in something the user can see working. The first milestone is the thinnest slice that runs end to end. Say what was cut to get there, and what should be cut from the work already under way.
 
-6. **Write the plan** in the format below, replacing the old one. Put questions the user didn't settle under **Open** in `docs/foster/decisions.md`, and decisions they made under **Decided**.
+6. **Write the plan** in the format below, replacing the old one. On the first plan, also add the block at the end of this file to the project's agent instruction file. Put questions the user didn't settle under **Open** in `docs/foster/decisions.md`, and decisions they made under **Decided**.
 
 7. **Report.** The plan in a few lines, what changed from the old one, each drift or overbuild found with its evidence, and what is still open.
 
@@ -52,7 +52,7 @@ Keep it under 60 lines. It is read at the start of every session.
 ```markdown
 # Plan
 
-Updated: 2026-01-15
+Updated: YYYY-MM-DD
 
 ## Goal
 One or two sentences: what this is for and who uses it.
@@ -76,4 +76,19 @@ Prototype, product or critical, and one line on what that means here.
 
 ### Later
 - ...
+```
+
+## Block for the agent instruction file
+
+On the first plan, add this to the project's agent instruction file (`AGENTS.md`, `CLAUDE.md` or whichever the project's agents already read). Every agent that opens the project then gets the rules, including ones a coordinator starts that never load this skill. Keep it this short.
+
+```markdown
+## Foster Stack
+
+This project is run with Foster Stack. Its state is in `docs/foster/`.
+
+- Before any work, read `docs/foster/plan.md` (the goal and the quality bar), the standing rules at the top of `docs/foster/decisions.md`, and `docs/foster/status.md`.
+- Build the simplest thing that meets the task at the plan's quality bar. Ask the user before adding scope, a dependency, a layer or an abstraction the task doesn't strictly need.
+- Work in small steps, and prove each one on the real thing, not only the build.
+- A question only the user can answer goes under Open in `decisions.md`. A decision that changes later work goes under Decided. Update `status.md` before stopping.
 ```

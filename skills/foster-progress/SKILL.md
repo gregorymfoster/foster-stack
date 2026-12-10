@@ -1,6 +1,6 @@
 ---
 name: foster-progress
-description: Makes steady progress on a software project by working through its plan in small verified steps. Picks up from the last session's status, takes the next item, builds the smallest change that meets the project's quality bar, proves it works, lands it, records where things stand and carries on. Asks the user when the next step is unclear, and before any growth in scope or complexity. Use when the user asks to make progress, keep going, continue the work, pick the project back up or work through the plan, or when an agent is started on a project with a plan and no other task.
+description: Makes steady progress on a software project by working through its plan in small proven steps, and asks the user before any growth in scope or complexity. Use when the user asks to make progress on the project, work through the plan or pick the project back up, or when an agent is started on a project that has a docs/foster/ plan and no other task.
 license: MIT
 compatibility: Works in any coding agent that can read and write the project's files, run its commands and use git.
 ---
@@ -48,7 +48,7 @@ Don't sit and wait. Write the question under **Open** in `docs/foster/decisions.
 
 ## Handing work to other agents
 
-Split work across agents only when the pieces can't touch the same files. Give each one the goal, the quality bar and the check its work must pass. When the foster-stack router is installed, start each brief with the worker line it gives ([worker rules](../foster-stack/worker.md)).
+Split work across agents only when the pieces can't touch the same files. Give each one the goal, the quality bar and the check its work must pass.
 
 ## On stopping
 
@@ -61,8 +61,8 @@ Overwritten each session. A few lines under each heading.
 ```markdown
 # Status
 
-Updated: 2026-01-15
-Last check-in: 2026-01-12
+Updated: YYYY-MM-DD
+Last check-in: YYYY-MM-DD
 
 ## Done and verified
 - What was finished, and how each was proven.

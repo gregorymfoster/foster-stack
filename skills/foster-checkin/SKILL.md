@@ -1,6 +1,6 @@
 ---
 name: foster-checkin
-description: Gives the user a concise report on the state of a software project. Covers whether it is on track against the plan, what progress was made recently, where the work is stuck or blocked, screenshots or recordings of what is new, and the numbers worth knowing. Use when the user asks to check in, for a status, a briefing, a progress report, how the project is looking, or to be caught up.
+description: Reports concisely on the state of a software project: on track or not against the plan, recent progress, what is stuck, screenshots or recordings of what is new, and the numbers worth knowing. Use when the user asks to check in, for a status or progress report, how the project is looking, or to be caught up.
 license: MIT
 compatibility: Works in any coding agent that can read the project's files and git history. Screenshots and recordings need a way to run the project and capture its output.
 ---
