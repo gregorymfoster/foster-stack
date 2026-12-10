@@ -17,11 +17,11 @@ The plan lives at `docs/foster/plan.md` in the project. Change no code in this s
 
 2. **If there is a plan, compare it with reality first.** For each milestone: what was planned, what is done, what is in flight, and what is being built that the plan never mentioned. Then answer plainly:
    - **Are we deviating?** Work that doesn't serve the goal, or a goal the work has quietly replaced.
-   - **Are we overengineering?** Anything built to a higher bar than the plan sets: infrastructure, abstraction or polish the goal doesn't need yet.
+   - **Are we overengineering?** Anything built to a higher bar than the plan sets: infrastructure, abstraction or polish the goal doesn't need yet. For a measured answer on a large codebase, run **foster-improve-arch**.
    - **Is there a better direction?** A cheaper path to the same success, or evidence the goal itself should change.
    - **Is the bar clear?** Whether the plan says how rigorous this work should be, and whether the work matches.
 
-3. **Question the user.** Ask what reading could not settle, hardest question first. Ask one question at a time, each with two to four options and the one recommended. Use the agent's own question tool when it has one (the kind that shows the user choices to pick from); otherwise ask in the conversation. Cover, in this order, whatever is still unknown:
+3. **Question the user.** Ask what reading could not settle, the way **foster-grill** sets out: one decision at a time, each with why it is asked, concrete options and a recommendation, through the agent's own question tool when it has one. Start with the assumption that would change the most work if it were wrong. Cover whatever is still unknown of:
    - The goal: what this is for and who uses it.
    - Success: what the user could look at and say "that's it".
    - The quality bar (below).

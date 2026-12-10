@@ -8,7 +8,7 @@ Foster Stack is a set of agent skills for running large software engineering pro
 2. Run the tests locally and check the exit status (there is no CI):
 
    ```sh
-   python3 -m unittest discover -s scripts -p 'test_*.py'
+   (for d in scripts skills/*/scripts; do python3 -m unittest discover -s "$d" -p 'test_*.py' || exit 1; done)
    ```
 
 3. After editing `plugin.json`, run `python3 scripts/sync_plugin.py`. Bump its `version` in any pull request that changes a skill, so plugin installs pick up the change.

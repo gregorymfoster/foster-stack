@@ -27,7 +27,9 @@ Wake up, find where things stand, and keep moving the plan forward one proven st
 
 8. **Record.** Tick the item in `plan.md`. Update `status.md`. A choice that changes future work goes under **Decided** in `decisions.md`.
 
-9. **Carry on** from step 2. Keep going until **Now** is empty, everything left waits on the user, or the stretch the user asked for is done.
+9. **Close the milestone.** When the last item of a milestone lands and the project has a user interface, run **foster-fuzz** over what the milestone changed before calling it done. Skip this at the prototype bar.
+
+10. **Carry on** from step 2. Keep going until **Now** is empty, everything left waits on the user, or the stretch the user asked for is done.
 
 ## Ask before growing
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve the architecture"
+  short_description: "Review a codebase against two design books and propose ranked improvements"
+  default_prompt: "Use $foster-improve-arch to review this project's architecture against Clean Architecture and A Philosophy of Software Design, and give me a short ranked list of concrete improvements."

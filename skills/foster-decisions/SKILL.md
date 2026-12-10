@@ -24,10 +24,7 @@ The record lives at `docs/foster/decisions.md` in the project.
 
 2. **Rank and cut.** Score each by how much work it unblocks or redirects, and what a wrong guess would cost. Drop anything an agent can decide and undo later: decide it, and note it. Keep three to five unless the user asks for more.
 
-3. **Ask, most valuable first.** One question at a time. Use the agent's own question tool when it has one (the kind that shows the user choices to pick from); otherwise ask in the conversation. Each question has:
-   - **Context** in two or three sentences: what is going on and why it matters now. Assume the user hasn't looked at the project this week.
-   - **Two to four options**, each with what happens if it is chosen.
-   - **A recommendation** and the reason for it.
+3. **Ask, most valuable first**, the way **foster-grill** sets out: one decision at a time, each with the context (what is going on and why it matters now), concrete options and a recommendation, through the agent's own question tool when it has one. Assume the user hasn't looked at the project this week.
 
    Let the user answer in their own words, skip, or say "you decide". Follow an answer with a further question only when it opens a new fork.
 

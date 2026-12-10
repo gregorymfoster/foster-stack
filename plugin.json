@@ -3,7 +3,7 @@
   "name": "foster-stack",
   "displayName": "Foster Stack",
   "version": "0.1.0",
-  "description": "A workflow for running large software engineering projects with AI agents: one router and six base skills (plan, architecture review, check-in, developer experience, decisions, progress) that share a small state folder in each project and keep the work simple.",
+  "description": "A workflow for running large software engineering projects with AI agents: one router and eight base skills (plan, architecture review, check-in, developer experience, decisions, progress, fuzz testing, plan stress-testing) that share a small state folder in each project and keep the work simple.",
   "author": {
     "name": "Greg Foster"
   },

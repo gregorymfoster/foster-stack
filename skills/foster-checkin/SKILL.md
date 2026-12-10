@@ -15,7 +15,7 @@ A report the user can read in two minutes and trust. Short, backed by evidence, 
 
 2. **Gather.** `docs/foster/plan.md`, `status.md` and `decisions.md`; the commits and pull requests in the period (merged, open, stuck); test and build results.
 
-3. **Find things to show.** A picture beats a paragraph. If the project has anything visible (a UI, a CLI, a chart, an output file), run it and capture what changed: a screenshot, a short recording, or a before and after. If nothing can be captured here, say so in one line.
+3. **Find things to show.** A picture beats a paragraph. If the project has anything visible (a UI, a CLI, a chart, an output file), run it and capture what changed: a screenshot, a short recording, or a before and after. A recent **foster-fuzz** report already has screenshots and findings: use them. If nothing can be captured here, say so in one line.
 
 4. **Find the numbers.** Only ones that changed or that the plan's success checks name: tests passing, speed, size, usage, cost, error rates. Give each with its earlier value. Measure, don't estimate, and say where each came from.
 

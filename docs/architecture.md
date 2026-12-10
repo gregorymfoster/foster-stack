@@ -3,7 +3,7 @@
 ## Layers
 
 1. **Router** (`skills/foster-stack`). The one entry point. It reads the project's state, picks a base skill, and holds the rules that apply to all of them. It stays short.
-2. **Base skills** (`skills/foster-*`). One job each: plan, architecture review, check-in, developer experience review, decisions, progress. Each works on its own, so a user can call it without the router.
+2. **Base skills** (`skills/foster-*`). One job each: plan, architecture review, check-in, developer experience review, decisions, progress, fuzz and grill. Each works on its own, so a user can call it without the router.
 3. **Worker rules** (`skills/foster-stack/worker.md`). Every agent the router or a coordinator starts reads this first, which carries the rules to agents that never loaded the router.
 4. **Project state** (`docs/foster/` in each project the stack runs on): `plan.md`, `decisions.md` and `status.md`. Each file's format lives in exactly one skill; [the overview](../skills/foster-stack/references/state.md) lives with the router.
 
@@ -13,7 +13,9 @@
 - **foster-progress** works the plan, and parks questions it can't answer in `decisions.md`.
 - **foster-decisions** drains those questions when the user has a moment.
 - **foster-checkin** reports on all three files plus the history.
-- **foster-arch-review** and **foster-devx** propose changes; accepted ones become milestones in the plan.
+- **foster-improve-arch** and **foster-devx** propose changes; accepted ones become milestones in the plan.
+- **foster-grill** is how questions get put to the user. foster-plan and foster-decisions both ask its way.
+- **foster-fuzz** is the check before a milestone with a user interface is called done. What it finds goes back into the plan.
 
 ## Adding to the stack
 
