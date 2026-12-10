@@ -34,7 +34,7 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(market['owner'], plugin['author'], path)
             (entry,) = market['plugins']
             self.assertEqual(entry['name'], plugin['name'], path)
-            self.assertIn(entry['source'], ('.', './'), path)
+            self.assertEqual(entry['source'], './', path)
 
 
 if __name__ == '__main__': unittest.main()
