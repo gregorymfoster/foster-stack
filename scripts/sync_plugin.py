@@ -12,12 +12,12 @@ MARKETPLACE = 'foster-stack'
 def outputs(plugin):
     entry = {'name': plugin['name'], 'description': plugin['description'], 'version': plugin['version']}
     return {
-        # Claude Code. The plugin is the repository root.
+        # Claude Code and claude.ai. The plugin is the repository root; claude.ai rejects '.', so use './'.
         '.claude-plugin/marketplace.json': {
             'name': MARKETPLACE,
             'owner': plugin['author'],
             'metadata': {'description': plugin['description']},
-            'plugins': [dict(entry, source='.')],
+            'plugins': [dict(entry, source='./')],
         },
         # Codex and ChatGPT.
         '.agents/plugins/marketplace.json': {
@@ -35,7 +35,7 @@ def outputs(plugin):
             'name': MARKETPLACE,
             'owner': plugin['author'],
             'metadata': {'description': plugin['description']},
-            'plugins': [dict(entry, source='.')],
+            'plugins': [dict(entry, source='./')],
         },
         # Grok Build (grok plugin marketplace add).
         '.grok-plugin/marketplace.json': {
