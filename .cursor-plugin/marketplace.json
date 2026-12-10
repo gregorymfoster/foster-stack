@@ -1,0 +1,17 @@
+{
+  "name": "foster-stack",
+  "owner": {
+    "name": "Greg Foster"
+  },
+  "metadata": {
+    "description": "A workflow for running large software engineering projects with AI agents: one router that picks a playbook, a few base skills it calls, and a state folder in each project so work carries across sessions, threads and agents."
+  },
+  "plugins": [
+    {
+      "name": "foster-stack",
+      "description": "A workflow for running large software engineering projects with AI agents: one router that picks a playbook, a few base skills it calls, and a state folder in each project so work carries across sessions, threads and agents.",
+      "version": "0.1.0",
+      "source": "."
+    }
+  ]
+}

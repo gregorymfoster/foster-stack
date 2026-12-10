@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "foster-stack",
+  "displayName": "Foster Stack",
+  "version": "0.1.0",
+  "description": "A workflow for running large software engineering projects with AI agents: one router that picks a playbook, a few base skills it calls, and a state folder in each project so work carries across sessions, threads and agents.",
+  "author": {
+    "name": "Greg Foster"
+  },
+  "homepage": "https://github.com/gregorymfoster/foster-stack",
+  "repository": "https://github.com/gregorymfoster/foster-stack",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "software-engineering",
+    "router",
+    "playbooks",
+    "coordinator",
+    "foster-stack"
+  ]
+}
