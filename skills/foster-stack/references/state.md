@@ -10,7 +10,7 @@ Every project run with Foster Stack keeps its state in `docs/foster/` at the rep
 
 The project's agent instruction file (`AGENTS.md`, `CLAUDE.md` or the like) carries a short Foster Stack block that points every agent here and states the rules. **foster-plan** has its text.
 
-Two skills keep their own records outside this folder: foster-improve-arch in `docs/arch/` (a ledger, rules and dated reviews) and foster-fuzz in a gitignored `fuzz/` folder (dated reports with screenshots).
+Two skills keep their own records in subfolders here: foster-improve-arch in `docs/foster/arch/` (a ledger, rules and dated reviews) and foster-fuzz in `docs/foster/fuzz/` (dated reports with screenshots, kept out of git).
 
 Rules:
 

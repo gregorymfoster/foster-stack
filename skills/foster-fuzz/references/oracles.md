@@ -75,7 +75,7 @@ async function check(name) {
   await page.waitForTimeout(300);
   for (const t of await leakedText(page)) findings.push({ kind: "leaked-text", detail: t, where: name });
   for (const p of await layoutProblems(page)) findings.push({ kind: "layout", detail: p, where: name });
-  await page.screenshot({ path: `fuzz/shots/${String(findings.length).padStart(3, "0")}-${name}.png` });
+  await page.screenshot({ path: `docs/foster/fuzz/shots/${String(findings.length).padStart(3, "0")}-${name}.png` });
 }
 
 await page.goto("http://127.0.0.1:4319/");

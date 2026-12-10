@@ -28,7 +28,7 @@ Some installs copy only this file. If the others are missing, get them with `git
 
 ## 1. Learn the project and what is coming
 
-Read the README, the project's agent instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, whichever exist), `docs/`, any ADRs, and `docs/arch/ledger.md` if a previous run left one. Then write down, in ten lines or fewer:
+Read the README, the project's agent instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, whichever exist), `docs/`, any ADRs, and `docs/foster/arch/ledger.md` if a previous run left one. Then write down, in ten lines or fewer:
 
 - The quality bar: prototype, product or critical. Take it from `docs/foster/plan.md` when the project has one; otherwise infer it and say so. The same design can be right for a critical system and absurd for a prototype, so every proposal is judged at this bar.
 
@@ -46,7 +46,7 @@ If there is a ledger, start by checking it: which open proposals landed, which r
 
 ```sh
 python3 <skill-folder>/scripts/arch_scan.py <project> --json <work-folder>/scan.json \
-  [--baseline docs/arch/<last-date>/scan.json] [--rules docs/arch/rules.txt]
+  [--baseline docs/foster/arch/<last-date>/scan.json] [--rules docs/foster/arch/rules.txt]
 ```
 
 It reads the import graph and a year of history and prints: hotspots (large files that change often), how far a change spreads, files that change together with no import between them, dependency cycles, each component's stability and exposure, dependencies that point at less stable code, how far each outside package reaches, the widest interfaces and the thinnest files. Each section says how to read it.
@@ -99,7 +99,7 @@ Follow [references/report.md](references/report.md): verdict, the one thing to d
 
 Before saving, check every proposal's evidence against the code once more: each path exists, each number is in the scan, each commit is real. One invented citation costs the trust of the whole review.
 
-Save it as `docs/arch/<YYYY-MM-DD>/review.md` with `scan.json` beside it, and update `docs/arch/ledger.md`: add the scoreboard row and the new proposals as "proposed". Follow the project's own rules about committing. If you can't write to the project (a read-only or planning mode), give the review in the conversation and say that nothing was saved. Where the agent can attach or publish a file, share the review that way as well, so it can be read away from the repository.
+Save it as `docs/foster/arch/<YYYY-MM-DD>/review.md` with `scan.json` beside it, and update `docs/foster/arch/ledger.md`: add the scoreboard row and the new proposals as "proposed". Follow the project's own rules about committing. If you can't write to the project (a read-only or planning mode), give the review in the conversation and say that nothing was saved. Where the agent can attach or publish a file, share the review that way as well, so it can be read away from the repository.
 
 In the conversation, give the verdict, the top three proposals in a line each, and where the review is. Ask the user to answer with numbers: which to do, which to decline and why.
 
@@ -107,5 +107,5 @@ In the conversation, give the verdict, the top three proposals in a line each, a
 
 - Record each answer in the ledger in the user's words. Declined ideas stay there so the next run doesn't raise them again. In a project with `docs/foster/`, also add the accepted proposals to the plan's milestones.
 - Do accepted proposals one at a time. Pin today's behaviour with tests before moving code, keep commits that only change structure separate from commits that change behaviour, run the project's full check, and follow its rules for where to push.
-- When a proposal establishes something that should stay true ("the core never imports the UI"), add it to `docs/arch/rules.txt`, or better, make the language enforce it. Offer to make the check part of the project: copy `arch_scan.py` into it (one file, no dependencies) and add `python3 <its path> . --rules docs/arch/rules.txt --check` to the test command or a pre-push hook, so the bar holds between reviews.
+- When a proposal establishes something that should stay true ("the core never imports the UI"), add it to `docs/foster/arch/rules.txt`, or better, make the language enforce it. Offer to make the check part of the project: copy `arch_scan.py` into it (one file, no dependencies) and add `python3 <its path> . --rules docs/foster/arch/rules.txt --check` to the test command or a pre-push hook, so the bar holds between reviews.
 - When the user overrules a judgment on principle ("we always wrap vendor SDKs", "duplication between these services is fine"), record it under "House rulings" in the ledger, so later runs judge this project their way.

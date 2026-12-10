@@ -89,7 +89,7 @@ Merge duplicates (one root cause, many symptoms is one finding). Keep a separate
 
 ## 7. Report, then fix
 
-Write the report to a gitignored folder in the project, such as `fuzz/<YYYY-MM-DD>/` (add it to `.gitignore` if needed): `report.md`, `map.md`, and a `shots/` folder. Open the report with three lines: how many findings at each severity, the single worst one, and how much of the map you covered. Then the findings, worst first. Where the agent can attach or publish a file, share the report that way too, so it can be read away from the repository.
+Write the report to `docs/foster/fuzz/<YYYY-MM-DD>/` in the project. Keep that folder out of git (add `docs/foster/fuzz/` to `.gitignore` if needed), because a run makes many screenshots: `report.md`, `map.md`, and a `shots/` folder. Open the report with three lines: how many findings at each severity, the single worst one, and how much of the map you covered. Then the findings, worst first. Where the agent can attach or publish a file, share the report that way too, so it can be read away from the repository.
 
 Then, unless the user said report only:
 

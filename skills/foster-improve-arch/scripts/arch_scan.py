@@ -6,7 +6,7 @@ actually changes, and what changes together). Prints a Markdown summary, and can
 save the result as JSON so the next run can show what moved.
 
     python3 arch_scan.py [path] [--json scan.json] [--baseline last/scan.json]
-    python3 arch_scan.py [path] --rules docs/arch/rules.txt --check
+    python3 arch_scan.py [path] --rules docs/foster/arch/rules.txt --check
 
 Every number here is a place to go and read code, not a verdict. Import parsing
 is by regular expression, so it is approximate; the output says where it is weak.

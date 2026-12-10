@@ -7,10 +7,10 @@ Contents:
 - `ledger.md`: rules we hold, house rulings, proposals and their status, the scoreboard
 - `rules.txt`: the rules the scanner checks, and how to check them
 
-Three files live in the project under `docs/arch/` (or the project's existing architecture docs folder, if it has one):
+Three files live in the project under `docs/foster/arch/` (or the project's existing architecture docs folder, if it has one):
 
 ```
-docs/arch/
+docs/foster/arch/
   ledger.md             the standing record: rules, proposals and their status, scoreboard over time
   rules.txt             the rules the scanner checks (only once the user has accepted one)
   2026-12-04/
@@ -106,7 +106,7 @@ Create it on the first run and update it every run. It is how the bar holds: the
 
 | Rule | Since | Checked by |
 |---|---|---|
-| Nothing in `src/core/` imports from `src/ui/` or `src/db/` | 2026-12-04 | `docs/arch/rules.txt` |
+| Nothing in `src/core/` imports from `src/ui/` or `src/db/` | 2026-12-04 | `docs/foster/arch/rules.txt` |
 | One name for a reader's saved book: "copy" | 2026-12-04 | review (not automatic) |
 
 ## House rulings
@@ -150,4 +150,4 @@ no-cycles
 - `A !-> B`: no file matching `A` may import a file matching `B`. `**` crosses folders, `*` stays inside one, and a trailing `/` means everything below.
 - `no-cycles`: no dependency cycles between components. `no-file-cycles`: none between files.
 
-Check them with `python3 <skill-folder>/scripts/arch_scan.py <project> --rules docs/arch/rules.txt --check`, which prints only the broken rules and exits 1 when there are any. Where the language can enforce a rule itself (private or internal visibility, separate packages or targets, a lint rule such as `no-restricted-imports`), prefer that: the compiler never forgets (CA 34). Rules the scanner can't check (naming, "errors are handled in one place") stay in the ledger marked "review" and get checked by reading.
+Check them with `python3 <skill-folder>/scripts/arch_scan.py <project> --rules docs/foster/arch/rules.txt --check`, which prints only the broken rules and exits 1 when there are any. Where the language can enforce a rule itself (private or internal visibility, separate packages or targets, a lint rule such as `no-restricted-imports`), prefer that: the compiler never forgets (CA 34). Rules the scanner can't check (naming, "errors are handled in one place") stay in the ledger marked "review" and get checked by reading.
