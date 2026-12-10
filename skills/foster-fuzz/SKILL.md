@@ -63,7 +63,7 @@ Timebox it. Without a budget from the user, spend about an hour of driving, and 
 
 ## 5. Know a bug when you see one
 
-Watch these on every step, automatically where you can. [references/oracles.md](references/oracles.md) has a Playwright snippet that collects most of them.
+Watch these on every step, automatically where you can. [references/oracles.md](references/oracles.md) has a Playwright snippet that collects most of them. Some installs copy only this file: if the snippet is missing, get it from `skills/foster-fuzz/references/oracles.md` in https://github.com/gregorymfoster/foster-stack, or collect the same signals by hand.
 
 - Console errors and warnings, uncaught exceptions, failed or 4xx/5xx network requests, requests that never finish.
 - Text a person shouldn't see: stack traces, `undefined`, `NaN`, `[object Object]`, raw error codes, file paths from the machine, unescaped HTML, template placeholders.

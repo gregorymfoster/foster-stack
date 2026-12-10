@@ -13,7 +13,7 @@ Each base skill is a skill of its own and also works without this one. Where the
 
 ## On start
 
-1. Read the project's state folder, `docs/foster/` at the repository root: `plan.md`, `decisions.md` and `status.md` ([references/state.md](references/state.md) says what each holds). If there is no plan, start with **foster-plan**.
+1. Read the project's state folder, `docs/foster/` at the repository root: `plan.md`, `decisions.md` and `status.md` (the table under Project state says what each holds). If there is no plan, start with **foster-plan**.
 2. Restate the user's goal in one sentence.
 3. Pick the base skill from the table and follow it. If two fit, do the one that settles more first: a plan before progress, a decision before a review.
 4. Starting another agent, subagent or thread: give it the goal, the task and the bar it must meet. The standing rules reach it through the project's agent instruction file, where **foster-plan** puts a short block on the first plan. If that block is missing, add it.
@@ -34,6 +34,20 @@ Each base skill is a skill of its own and also works without this one. Where the
 A project usually starts with a plan, then runs progress most of the time, with a check-in and decisions whenever the user drops by, a fuzz pass when a milestone with a user interface closes, and an architecture or developer experience review every few weeks. Planning and decisions put their questions to the user the foster-grill way.
 
 A one-line fix needs none of this. Do it and prove it.
+
+## Project state
+
+Every project run with Foster Stack keeps its state in `docs/foster/` at the repository root, committed with the code. Sessions and agents start from it, so it stays short and true.
+
+| File | Holds | Format kept by |
+| --- | --- | --- |
+| `plan.md` | The goal, what success looks like, the quality bar, what is out of scope, and milestones under Now, Next and Later. | **foster-plan** |
+| `decisions.md` | The user's standing rules, open questions waiting for the user, and the log of what was decided and why. | **foster-decisions** |
+| `status.md` | Where the last session stopped: what is done and verified, what is in flight, the next step, what waits on the user. Overwritten each session. | **foster-progress** |
+
+- Two skills keep their own records in subfolders: foster-improve-arch in `docs/foster/arch/` and foster-fuzz in `docs/foster/fuzz/` (kept out of git).
+- Any agent may add an open question or tick a milestone. Only the user's own words change the goal, the quality bar or a standing rule.
+- Keep each file under about 150 lines, and don't copy what the code, the git history or the README already says.
 
 ## Rules everywhere
 

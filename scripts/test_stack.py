@@ -95,7 +95,7 @@ class RouterTests(unittest.TestCase):
                     self.assertIn(name, skills)
 
     def test_every_state_file_has_one_skill_that_keeps_its_format(self):
-        state = (ROUTER / 'references' / 'state.md').read_text(encoding='utf-8')
+        state = self.body.split('## Project state', 1)[1].split('\n## ', 1)[0]
         rows = re.findall(r'^\| `([a-z]+\.md)` \|.*\*\*(foster-[a-z0-9-]+)\*\*', state, re.M)
         self.assertEqual(len(rows), 3)
         for filename, owner in rows:
