@@ -17,6 +17,6 @@ Foster Stack is a set of agent skills for running large software engineering pro
 ## Bar for skills
 
 - Agent Skills format: the folder name is the skill name, prefixed `foster-`; a third-person description under 1,024 characters that says what it does and "Use when"; `license` and `compatibility` set; SKILL.md under 500 lines.
-- Write for any user, any codebase and any agent: say "the user", name no agent's own tools, and keep personal preferences out of the skills (they belong in a project's `docs/foster/rulings.md`).
-- The router names every playbook and base skill, and only ones that exist. The tests enforce this.
+- Write for any user, any codebase and any agent: say "the user", name no agent's own tools, and keep personal preferences out of the skills (they belong under Standing rules in a project's `docs/foster/decisions.md`).
+- The router names every base skill, and only ones that exist. Each file in `docs/foster/` has its format in exactly one skill. The tests enforce both.
 - When the same instruction would be written twice, make it a test or a script instead.

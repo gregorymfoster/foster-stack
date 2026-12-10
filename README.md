@@ -1,15 +1,20 @@
 # Foster Stack
 
-A workflow for running large software engineering projects with AI agents. One router skill picks a playbook for the work at hand, playbooks call a few base skills as steps, and each project keeps a small state folder so work carries across sessions, threads and agents, including a coordinator handing work to many of them.
+A workflow for running large software engineering projects with AI agents. One router skill sends each request to one of six base skills, and each project keeps a small state folder so work carries across sessions, threads and agents, including a coordinator handing work to many of them.
+
+Its bias: simple is better. Agents overbuild, so every skill judges the work against a quality bar the user sets, and asks before scope or complexity grows.
 
 Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 ## Skills
 
-- `foster-stack`: the router. Reads `docs/foster/`, picks a playbook, and holds the rules that apply everywhere. Playbooks: set up, make progress, pickup, pause safely, beat down bloat, check in.
-- `foster-verify`: proves a change works against the real thing.
-- `foster-debloat`: finds and safely cuts what code, docs or instructions don't need.
-- `foster-handoff`: writes and reads the handoff between sessions and agents.
+- `foster-stack`: the router. Reads `docs/foster/`, picks a base skill, and holds the rules that apply everywhere.
+- `foster-plan`: sets the goal, what success looks like, the quality bar and the milestones by questioning the user. With a plan in place, checks the work against it for drift and overengineering.
+- `foster-arch-review`: reviews the architecture for complexity it doesn't need, by the rules of *Clean Architecture* and *A Philosophy of Software Design*, and proposes what to simplify.
+- `foster-checkin`: a concise report: on track or not, recent progress, what's stuck, screenshots, numbers.
+- `foster-devx`: times the loop from change to proof, and proposes what would speed the work up most.
+- `foster-decisions`: finds the few decisions the project most needs from its leader and asks for them, with context and options.
+- `foster-progress`: works through the plan in small proven steps, and asks before growing scope.
 
 How the pieces fit: [docs/architecture.md](docs/architecture.md).
 
@@ -42,7 +47,7 @@ Then run **Developer: Reload Window**.
 
 ## Use
 
-In a project, invoke `foster-stack` (for example `/foster-stack make progress`). The first run sets up `docs/foster/`.
+In a project, invoke `foster-stack`, or a base skill directly (for example `/foster-plan` or `/foster-progress`). The first plan creates `docs/foster/`.
 
 ## Contributing
 

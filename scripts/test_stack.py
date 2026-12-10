@@ -1,6 +1,6 @@
-"""Hold the stack to its shape: every skill follows the Agent Skills format, the router names only
-skills and playbooks that exist (and every one that exists), every link resolves, and nothing is
-written for one person or one agent."""
+"""Hold the stack to its shape: every skill follows the Agent Skills format, the router names exactly
+the base skills that exist, each state file's format lives in one skill, every link resolves, and
+nothing is written for one person or one agent."""
 import json
 import re
 import unittest
@@ -69,28 +69,28 @@ class RouterTests(unittest.TestCase):
     def setUp(self):
         self.body = split(ROUTER / 'SKILL.md')[1]
 
-    def test_router_lists_every_playbook_and_only_real_ones(self):
-        on_disk = {p.stem for p in (ROUTER / 'playbooks').glob('*.md')}
-        linked = set(re.findall(r'\]\(playbooks/([a-z0-9-]+)\.md\)', self.body))
-        self.assertEqual(linked, on_disk)
-
     def test_router_lists_every_base_skill_and_only_real_ones(self):
         on_disk = {p.name for p in skill_dirs()} - {ROUTER.name}
         section = self.body.split('## Base skills', 1)[1].split('\n## ', 1)[0]
         listed = set(re.findall(r'\*\*(foster-[a-z0-9-]+)\*\*', section))
         self.assertEqual(listed, on_disk)
 
-    def test_playbooks_call_only_skills_and_playbooks_that_exist(self):
+    def test_skills_call_only_skills_that_exist(self):
         skills = {p.name for p in skill_dirs()}
-        playbooks = {p.stem for p in (ROUTER / 'playbooks').glob('*.md')}
-        for playbook in sorted((ROUTER / 'playbooks').glob('*.md')):
-            text = playbook.read_text(encoding='utf-8')
-            for name in re.findall(r'\*\*(foster-[a-z0-9-]+)\*\*', text):
-                with self.subTest(playbook=playbook.name, skill=name):
+        for doc in sorted(SKILLS.rglob('*.md')):
+            for name in re.findall(r'\*\*(foster-[a-z0-9-]+)\*\*', doc.read_text(encoding='utf-8')):
+                with self.subTest(doc=str(doc.relative_to(ROOT)), skill=name):
                     self.assertIn(name, skills)
-            for name in re.findall(r'\*\*([a-z0-9]+(?:-[a-z0-9]+)+)\*\* playbook', text):
-                with self.subTest(playbook=playbook.name, calls=name):
-                    self.assertIn(name, playbooks)
+
+    def test_every_state_file_has_one_skill_that_keeps_its_format(self):
+        state = (ROUTER / 'references' / 'state.md').read_text(encoding='utf-8')
+        rows = re.findall(r'^\| `([a-z]+\.md)` \|.*\[(foster-[a-z0-9-]+)\]', state, re.M)
+        self.assertEqual(len(rows), 3)
+        for filename, owner in rows:
+            with self.subTest(file=filename):
+                owners = [s.name for s in skill_dirs()
+                          if 'Format of `docs/foster/%s`' % filename in (s / 'SKILL.md').read_text(encoding='utf-8')]
+                self.assertEqual(owners, [owner])
 
     def test_every_spawned_agent_gets_the_worker_rules(self):
         self.assertTrue((ROUTER / 'worker.md').is_file())

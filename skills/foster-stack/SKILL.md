@@ -1,53 +1,43 @@
 ---
 name: foster-stack
-description: Runs a large software engineering project as a series of small, verified steps. Reads the project's state folder, picks the playbook that fits the request, copies its steps into the task list and works through them, calling the base skills as steps. Use when the user invokes foster-stack, asks to make progress on a project, pick up or hand off work, cut bloat, check in, or plan the next stretch of work on a codebase, or when a coordinator starts an agent on a project that has a docs/foster/ folder.
+description: Routes work on a large software engineering project to the right base skill and keeps the project's shared state current. Reads the project's docs/foster/ folder (plan, decisions, status), restates the goal, and hands off to planning, architecture review, check-in, developer experience review, decisions or making progress. Use when the user invokes foster-stack, asks what to do next on a project or which of these skills fits, or when a coordinator starts an agent on a project that has a docs/foster/ folder.
 license: MIT
-compatibility: Works in any coding agent that can read and write the project's files and run its commands. Subagents, threads and a task list help but are optional.
+compatibility: Works in any coding agent that can read and write the project's files and run its commands. Subagents and threads are optional.
 ---
 
 # Foster Stack
 
-The router for a software project worked on by one or many agents. Its job is to pick the right playbook, keep the project's state current, and hold a few rules that hold everywhere.
+The entry point for a software project worked on by one agent or many. It does three things: picks the base skill that fits the request, holds the rules that apply to all of them, and makes sure every agent started on the project gets those rules.
 
-Paths here are relative to the folder that holds this file. Sibling skills sit next to it, at `../<name>/SKILL.md`.
+Base skills are sibling folders, at `../<name>/SKILL.md` from this file. Each also works on its own.
 
 ## On start
 
-1. Read the project's state folder, `docs/foster/` at the repository root ([references/state.md](references/state.md) gives its format). If it is missing, run the **Set up** playbook first.
-2. Restate the user's goal in one sentence, and the smallest change that would meet it.
-3. Match the request to a playbook below and open it. Copy its steps into the task list before the first step. A step you skip stays on the list with the reason.
+1. Read the project's state folder, `docs/foster/` at the repository root: `plan.md`, `decisions.md` and `status.md` ([references/state.md](references/state.md) says what each holds). If there is no plan, start with **foster-plan**.
+2. Restate the user's goal in one sentence.
+3. Pick the base skill from the table and follow it. If two fit, do the one that settles more first: a plan before progress, a decision before a review.
 4. Starting any agent, subagent or thread: the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this folder. Then the goal, the task, and the bar it must meet. [worker.md](worker.md) carries the rules to agents that never loaded this skill.
-
-## Playbooks
-
-Each lives at `playbooks/<name>.md`.
-
-| Request | Playbook |
-| --- | --- |
-| No `docs/foster/` yet, or "set this project up" | [set-up](playbooks/set-up.md) |
-| "Make progress", "keep going", "what's next", or no other match | [make-progress](playbooks/make-progress.md) |
-| Starting a session or thread on work already under way | [pickup](playbooks/pickup.md) |
-| Stopping, handing off, or the context window is getting full | [pause-safely](playbooks/pause-safely.md) |
-| The code, docs or process have grown more than they earn | [beat-down-bloat](playbooks/beat-down-bloat.md) |
-| The user wants a status, a briefing, or decisions to make | [check-in](playbooks/check-in.md) |
-
-A one-line fix needs no playbook. Do it, prove it, and record it if it changes a decision.
 
 ## Base skills
 
-Playbooks call these as steps. Each is a sibling folder.
+| The user wants | Skill |
+| --- | --- |
+| To set or revisit the goal, success, scope or quality bar; to check the work against the plan | **foster-plan** |
+| To know whether the design makes sense, or to simplify it | **foster-arch-review** |
+| A concise report on where the project stands | **foster-checkin** |
+| To find what slows the engineering work down | **foster-devx** |
+| To answer the questions the project most needs answered | **foster-decisions** |
+| The work to move forward | **foster-progress** |
 
-- **foster-verify**: proves a change works against the real thing, not a proxy.
-- **foster-debloat**: finds what a change or an area carries that it doesn't need, and cuts it.
-- **foster-handoff**: writes and reads the handoff that lets the next session or agent carry on.
+A project usually starts with a plan, then runs progress most of the time, with a check-in and decisions whenever the user drops by and an architecture or developer experience review every few weeks.
+
+A one-line fix needs none of this. Do it and prove it.
 
 ## Rules everywhere
 
-- **Smallest verifiable unit.** Break work into steps that each end in a check that passes or fails. Finish and verify one before starting the next.
-- **Prove it works.** "It compiles" and "the tests pass" are evidence, not proof. Exercise the behavior the user asked for.
-- **Subtract before you add.** Before adding a layer, flag, file or skill step, look for something to remove instead.
-- **Don't block on the user for what can be undone.** Make the choice, say what you chose and why, and keep going. Stop and ask only before a deploy, deleting data, a force-push to a shared branch, or a message to someone outside the project.
-- **Write decisions down.** A decision that changes future work goes in `docs/foster/decisions.md` in the same change.
-- **Say what you checked.** Each claim in a report carries its evidence, or is labeled a guess.
-
-[references/principles.md](references/principles.md) has the longer form of each rule, for when one is in doubt.
+- **Simple is better.** Build for the quality bar the plan sets, not above it. A prototype gets prototype engineering.
+- **Ask before growing.** Any step up in scope or complexity (work outside the plan, a new dependency, layer or abstraction) is the user's call. Offer the simplest option first.
+- **Small proven steps.** Break work into steps that each end in a check that can fail. A passing build is evidence, not proof: exercise the behavior.
+- **Decide what can be undone.** Don't wait on the user for a choice that is easy to reverse and stays in scope: make it, and say what was chosen and why. Always wait before a deploy, deleting data, a force-push to a shared branch, or a message to someone outside the project.
+- **Write it down.** Decisions go in `docs/foster/decisions.md` and the state of the work in `docs/foster/status.md`, in the same change as the work.
+- **Say what was checked.** Every claim in a report carries its evidence or is labeled a guess.

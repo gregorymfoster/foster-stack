@@ -1,19 +1,16 @@
 # The project state folder
 
-Every project run with Foster Stack keeps its state in `docs/foster/` at the repository root, committed with the code. Agents start from it, so it must stay short and true. Each file has one job.
+Every project run with Foster Stack keeps its state in `docs/foster/` at the repository root, committed with the code. Sessions and agents start from it, so it stays short and true.
 
-| File | Holds | Who changes it |
+| File | Holds | Format kept by |
 | --- | --- | --- |
-| `mission.md` | What the project is for, who it serves, and how to tell it's working. Under 20 lines. | Only the user, or an agent with the user's say-so. |
-| `plan.md` | Three headings: **Now** (being worked on), **Next** (up after that, in order), **Later**. One line per item. | Any agent, as work moves. |
-| `decisions.md` | An append-only table: date, decision, why, evidence. Newest last. | Any agent that makes a decision changing future work. |
-| `handoff.md` | Where the last session stopped: what's in flight, what's verified, the next step. Overwritten each time. | foster-handoff. |
-| `rulings.md` | The user's standing preferences for this project (for example "no new dependencies without asking"). One line each, with the date. | Only from the user's own words. |
-
-Other skills may keep their own files here (an architecture ledger, check-in archives). Each goes in its own subfolder, named after the skill.
+| `plan.md` | The goal, what success looks like, the quality bar, what is out of scope, and milestones under Now, Next and Later. | [foster-plan](../../foster-plan/SKILL.md) |
+| `decisions.md` | The user's standing rules, open questions waiting for the user, and the log of what was decided and why. | [foster-decisions](../../foster-decisions/SKILL.md) |
+| `status.md` | Where the last session stopped: what is done and verified, what is in flight, the next step, what waits on the user. Overwritten each session. | [foster-progress](../../foster-progress/SKILL.md) |
 
 Rules:
 
-- Keep each file under about 150 lines. When `decisions.md` grows past that, move the oldest rows to `decisions-archive.md`.
-- Don't copy what the code, git history or README already says. Link to it.
-- A rule an agent keeps breaking belongs in a test or lint, not in more prose here.
+- Any skill may read all three. Any agent may add an open question or tick a milestone. Only the user's own words change the goal, the quality bar or a standing rule.
+- Keep each file under about 150 lines.
+- Don't copy what the code, the git history or the README already says. Link to it.
+- A rule agents keep breaking belongs in a test or a lint, not in more prose here.
