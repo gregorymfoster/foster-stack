@@ -1,0 +1,20 @@
+{
+  "name": "foster-stack",
+  "interface": {
+    "displayName": "Foster Stack"
+  },
+  "plugins": [
+    {
+      "name": "foster-stack",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
