@@ -1,6 +1,7 @@
 """Hold the stack to its shape: every skill follows the Agent Skills format, the router names exactly
 the base skills that exist, each state file's format lives in one skill, every link resolves, and
 nothing is written for one person or one agent."""
+import importlib.util
 import json
 import re
 import unittest
@@ -112,6 +113,24 @@ class RouterTests(unittest.TestCase):
         for name in ('plan.md', 'decisions.md', 'status.md'):
             self.assertIn(name, block)
         self.assertIn('agent instruction file', self.body)
+
+
+class CrossSkillTests(unittest.TestCase):
+    """Skills stand alone, so where one reads another's output, a test holds the two together."""
+
+    def test_measure_reads_numbers_the_architecture_scan_still_writes(self):
+        def load(name, path):
+            spec = importlib.util.spec_from_file_location(name, SKILLS / path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module
+        measure = load('measure_for_contract_test', 'foster-measure/scripts/measure.py')
+        arch = load('arch_scan_for_contract_test', 'foster-improve-arch/scripts/arch_scan.py')
+        written = {key for key, _ in arch.SCOREBOARD_LABELS}
+        for metric, key in measure.ARCH_SCAN_KEYS.items():
+            with self.subTest(metric=metric):
+                self.assertIn(key, written)
+                self.assertIn(metric, measure.METRICS)
 
 
 if __name__ == '__main__':

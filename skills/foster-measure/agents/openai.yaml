@@ -1,0 +1,4 @@
+interface:
+  display_name: "Measure the codebase"
+  short_description: "Score code quality on five pillars, find where it is worst and track the trend"
+  default_prompt: "Use $foster-measure to score how clean this codebase is on its five pillars, show where it is worst, and compare it with the last run."
