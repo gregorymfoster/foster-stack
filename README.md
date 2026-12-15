@@ -1,6 +1,6 @@
 # Foster Stack
 
-A workflow for running large software engineering projects with AI agents. One router skill sends each request to one of eight base skills, and each project keeps a small state folder so work carries across sessions, threads and agents, including a coordinator handing work to many of them.
+A workflow for running large software engineering projects with AI agents. One router skill sends each request to one of nine base skills, and each project keeps a small state folder so work carries across sessions, threads and agents, including a coordinator handing work to many of them.
 
 Its bias: simple is better. Agents overbuild, so every skill judges the work against a quality bar the user sets, and asks before scope or complexity grows.
 
@@ -11,6 +11,7 @@ Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - `foster-stack`: the router. Reads `docs/foster/`, picks a base skill, and holds the rules that apply everywhere.
 - `foster-plan`: sets the goal, what success looks like, the quality bar and the milestones by questioning the user. With a plan in place, checks the work against it for drift and overengineering.
 - `foster-improve-arch`: reviews the architecture against *Clean Architecture* and *A Philosophy of Software Design*. A bundled scanner measures the import graph and a year of git history, and the review returns three to seven ranked proposals, simplifications first, each with evidence and a first step. Keeps a ledger so the bar holds between runs.
+- `foster-measure`: scores how clean the code is, from 1 to 5 on five pillars (simplicity, redundancy, legibility, modularity, safety net) against written thresholds. A bundled script measures what a script can, the agent grades the rest from the code, and a history table shows the trend. Optional probes send cheaper agents to find files, to test how easy the code is to navigate. Experimental.
 - `foster-checkin`: a concise report: on track or not, recent progress, what's stuck, screenshots, numbers.
 - `foster-devx`: times the loop from change to proof, and proposes what would speed the work up most.
 - `foster-decisions`: finds the few decisions the project most needs from its leader and asks for them, with context and options.
